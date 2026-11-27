@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>릴스 50·51 기획안</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1d1d1b;--sub:#6b675f;--line:#e2ddd2;--acc:#3b6fd8;--ok:#2f8a4e;--ng:#d4442e;--chip:#eef2fb;--y:#f5c400}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161614;--card:#22211e;--ink:#f1eee8;--sub:#a29d93;--line:#38362f;--acc:#7aa2ff;--ok:#5cc27e;--ng:#ff6b55;--chip:#26304a}}
+:root[data-theme="dark"]{--bg:#161614;--card:#22211e;--ink:#f1eee8;--sub:#a29d93;--line:#38362f;--acc:#7aa2ff;--ok:#5cc27e;--ng:#ff6b55;--chip:#26304a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:28px;font-weight:900;margin:0 0 4px}
+h2{font-size:22px;font-weight:900;margin:44px 0 6px;padding-top:18px;border-top:3px solid var(--ink)}
+h3{font-size:17px;font-weight:900;margin:26px 0 10px}
+.sub{color:var(--sub);font-size:14px}
+.week{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.wk b{display:block;font-size:17px}
+.wk.later{opacity:.6;border-style:dashed}
+.hook{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px;margin:14px 0;font-size:20px;font-weight:900}
+.hook small{display:block;font-size:13px;font-weight:400;opacity:.7;margin-top:4px}
+.scene{display:grid;grid-template-columns:130px 1fr 1.2fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;align-items:start}
+.scene.two{grid-template-columns:130px 1fr}
+.num{font-size:13px;color:var(--sub)}
+.num b{display:block;font-size:20px;color:var(--ink);font-weight:900}
+.lab{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--sub);margin-bottom:4px}
+.line{font-size:15px;font-weight:700;background:var(--chip);border-radius:8px;padding:8px 10px;margin:4px 0}
+.line.me{background:color-mix(in srgb,var(--y) 22%,transparent)}
+ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+li{margin:3px 0}
+.chip{display:inline-block;background:var(--chip);color:var(--acc);font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin:0 4px 4px 0}
+.v-ok{color:var(--ok);font-weight:900}.v-ng{color:var(--ng);font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:14px;overflow:hidden}
+td,th{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--sub)}
+.tag{font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.t-ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.t-q{background:color-mix(in srgb,var(--ng) 16%,transparent);color:var(--ng)}
+.reff{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0}
+.reff figure{margin:0}.reff img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block}
+figcaption{font-size:11px;color:var(--sub);text-align:center;margin-top:3px;line-height:1.3}
+.rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.round{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.round h4{margin:0 0 8px;font-size:16px}
+.tl{position:relative;padding-left:22px;margin:8px 0 10px}
+.tl:before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl div{position:relative;font-size:13.5px;margin:5px 0}
+.tl div:before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--y);border:2px solid var(--card)}
+.tl span{display:inline-block;width:88px;color:var(--sub);font-size:12px}
+.mock{position:relative;aspect-ratio:9/16;max-width:220px;border-radius:12px;overflow:hidden;background:linear-gradient(#cfd8c8,#8d9a82);margin:0 auto}
+.mock .top{position:absolute;top:9%;left:0;right:0;text-align:center;color:#fff;font-weight:700;font-size:14px;line-height:1.3;text-shadow:0 0 2px #000,1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000}
+.mock .bar{position:absolute;left:12%;top:22%;bottom:8%;width:2px;background:#fff}
+.mock .dot{position:absolute;left:calc(12% - 6px);width:14px;height:14px;border-radius:50%;background:var(--y);border:2px solid #fff}
+.mock .k{position:absolute;left:18%;font-size:10px;color:#fff;text-shadow:0 0 2px #000}
+.mock .person{position:absolute;bottom:0;left:30%;right:8%;height:48%;background:#3a3f4a;border-radius:50% 50% 0 0}
+.cap{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+@media (max-width:820px){.week,.rounds,.grid2{grid-template-columns:1fr}.scene,.scene.two{grid-template-columns:1fr}.reff{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><div class="wrap">
+
+<h1>아프리카농장 릴스 기획안 · 50 · 51</h1>
+<div class="sub">2026-11-27 작성 · 근거: 담당 이후 릴스 43편 지수(평소 조회 8,548회 대비) · 광교 갤러리아 팝업 12.18(금)–12.24(목)</div>
+
+<div class="week">
+ <div class="wk"><span class="chip">50 · 상담소 리폼</span><b>겨울에 식물 죽이는 습관 3가지</b>상담소 내용(DM 문의 사진 → 진단)은 그대로. 첫 장면만 리스트형 제목으로. 최근 상담소 3편 0.5~0.6배라 틀을 바꾸는 편.</div>
+ <div class="wk"><span class="chip">51 · 리스트 (최우선)</span><b>식물 잘 죽이는 사람한테 선물해도 되는 식물 4가지</b>"○○한 식물 N가지" + 4번 반전(강산이). 팝업 직전 선물 시즌이라 끝 카드에 팝업 날짜.</div>
+ <div class="wk later"><span class="chip">참고</span><b>지수 근거</b>리스트형 6.5배(6/19 초보자식물 5 + 🐶) · 5.6배(10/31 겨울 식물 3) · 4.0배(7/17 무조건 물어보는 식물 5) · 2.3배(10/20 겨울 식물 추천 3)</div>
+</div>
+
+<!-- ===================== 50 ===================== -->
+<h2>50 · 겨울에 식물 죽이는 습관 3가지</h2>
+<div class="sub">상담소 세팅 그대로(밀짚모자 · 같은 테이블 · 문의 사진 카드) · 목표 30~35초(1.4배속 후) · 자막 스타일 44·48편과 같게</div>
+<div class="hook">겨울에 식물 죽이는 습관 3가지
+<small>상단 2줄 흰 글씨 + 검정 테두리 · 0초부터 CTA 직전까지 고정 · "상담소"라는 말은 영상 첫 장면에서 빼고 캡션 둘째 줄로만</small></div>
+<div class="sub">썸네일 문구 후보: <b>이거 하면 식물 겨울 못 넘겨요</b> / 겨울에 식물 죽는 이유 3가지 / 다들 2번은 하고 있어요</div>
+
+<h3>왜 이렇게 바꾸나</h3>
+<table>
+<tr><th>지금 상담소</th><th>50편</th></tr>
+<tr><td>첫 문장 "사진만 보고 살려본 고민 상담소" → 식물 키우는 사람만 멈춤</td><td>첫 문장 "겨울에 식물 죽이는 습관" → 집에 식물 하나라도 있는 사람이 자기 얘기로 읽음</td></tr>
+<tr><td>식물 이름이 먼저 나옴 (글로보섬, 리톱스…)</td><td>번호 + 습관이 먼저, 식물 이름은 작은 자막</td></tr>
+<tr><td>상담 → 설명 → 상담 완</td><td>DM 사진 → <span class="v-ng">✕ 이러면</span> → <span class="v-ok">○ 이렇게</span> → 다음 번호 (정보 순서는 같고 화면 리듬만 빠르게)</td></tr>
+</table>
+
+<h3>벤치마크 레퍼런스 · 50</h3>
+<div class="sub">2026-11-27 Aside(u0)로 해시태그 21개를 훑어서 찾았어요. 배수 = 그 계정 최근 릴스 조회 중앙값 대비(표본 n개). 영상·스크립트는 <a href="index.html">레퍼런스 대시보드</a>에서 바로 볼 수 있어요.</div>
+<table>
+<tr><th>배수</th><th>조회</th><th>계정 · 날짜</th><th>첫 문장 (캡션)</th><th>50편에 가져올 것</th><th></th></tr>
+<tr><td><b>26.6배</b><br><span class="sub">n=32</span></td><td>11.1만</td><td>@pururi_log_<br>2026-06-05</td><td>잎이 노랗게 변할 때 "물이 부족한가?" 싶어 물을 더 줬다가 보내버린 경험… 다들 있으시죠?</td><td>50편 1번과 똑같은 구조(✕ 잎 상태 보고 물 더 주기). <b>"다들 한 번쯤 있으시죠?"</b> 자기이입 대사 그대로 가져오기</td><td><a href="https://www.instagram.com/reel/DZM-VblvSnw/" target="_blank">열기</a></td></tr>
+<tr><td>4.5배<br><span class="sub">n=20</span></td><td>2.9만</td><td>@borntobegardener<br>2026-07-21</td><td>물 줄까? 말까? · "한 달에 한 번 주라 해서 줬는데 물러서 죽었어요" "과습 올까봐 안 줬더니…"</td><td>고객 말투 인용 = 상담소 DM 문의 문장을 화면에 그대로 띄우는 방식 근거</td><td><a href="https://www.instagram.com/reel/DbFK_PwJW7B/" target="_blank">열기</a></td></tr>
+<tr><td>4.2배<br><span class="sub">n=32</span></td><td>2.2만</td><td>@plantsman0905<br>2026-10-10</td><td>겨울철 식물 물주기, 10년 넘게 관리하며 터득한 노하우</td><td>시즌 일치(겨울 물주기). 경력 권위("농장에서 N년") 자막 한 줄 후보</td><td><a href="https://www.instagram.com/reel/DeUA7voTfUk/" target="_blank">열기</a></td></tr>
+</table>
+<div class="box" style="margin-top:12px"><b>레퍼런스에서 뽑은 50편 수정 제안</b><ul>
+<li>83.6배·16.7배 편은 영상을 보니 리스트형이라 51편으로 옮김</li>
+<li>1번 대사 앞에 "다들 한 번쯤 해보셨죠?" 넣기 (26.6배 편)</li>
+<li>참고로 터진 편들은 전부 <b>과습·물주기</b> 얘기. 2번(창가 냉해)보다 1·3번 물 얘기를 앞·길게</li>
+</ul></div>
+<h3>장면 구성</h3>
+<div class="scene">
+ <div class="num">오프닝<b>0–2초</b></div>
+ <div><div class="lab">화면</div><ul><li>사장님 밀짚모자, 테이블에 화분 3개 일렬</li><li>숫자 카드 1·2·3을 화분 앞에 탁탁탁 놓음 (손만)</li></ul></div>
+ <div><div class="lab">대사</div><div class="line me">사장님: "겨울에 이거 하시면 식물 죽어요. 세 가지."</div><ul><li>첫 프레임부터 상단 제목</li></ul></div>
+</div>
+<div class="scene">
+ <div class="num">1번<b>2–12초</b></div>
+ <div><div class="lab">DM 문의 사진 · 하형종 잎 다 떨어짐 (세나·파키포디움 등)</div><ul><li>화면 위쪽에 문의 사진 카드 팝업 → 사장님 실물 화분 들어 보여줌</li><li>몸통을 손가락으로 꾹 눌러 단단한 거 보여주기</li></ul></div>
+ <div><div class="lab">대사 · 자막</div><div class="line me">"잎 떨어졌다고 물 더 주시면 안 돼요. 지금 자는 거예요."</div><span class="v-ng">✕ 잎 떨어졌다고 물 주기</span><br><span class="v-ok">○ 몸통 단단하면 그냥 두기</span></div>
+</div>
+<div class="scene">
+ <div class="num">2번<b>12–22초</b></div>
+ <div><div class="lab">DM 문의 사진 · 창가 화분 (냉해)</div><ul><li>창가에 둔 화분을 사장님이 안쪽으로 옮김</li><li>가능하면 냉해 입은 개체 실물 클로즈업 (무른 부분)</li></ul></div>
+ <div><div class="lab">대사 · 자막</div><div class="line me">"해 잘 든다고 밤에도 창가에 두면, 밤새 얼어요."</div><span class="v-ng">✕ 밤에도 창가에 두기</span><br><span class="v-ok">○ 해 지면 창에서 한 뼘 안쪽으로</span></div>
+</div>
+<div class="scene">
+ <div class="num">3번 · 반전<b>22–31초</b></div>
+ <div><div class="lab">DM 문의 사진 · 쪼글쪼글해진 동형종 (코노피튬·모닐라리아 등)</div><ul><li>1·2번이 "물 줄이기"였는데 3번은 반대 → 시청자 예상 깨기</li><li>사장님 물 주는 장면 (테두리로 살짝)</li></ul></div>
+ <div><div class="lab">대사 · 자막</div><div class="line me">"근데 얘네는 반대예요. 겨울이 성장기라 다 굶기면 말라요."</div><span class="v-ng">✕ 겨울엔 다 물 끊기</span><br><span class="v-ok">○ 겨울에 크는 애들은 물 주기</span></div>
+</div>
+<div class="scene two">
+ <div class="num">CTA<b>31–35초</b></div>
+ <div><div class="line me">"우리 집 애는 몇 번인지 모르겠으면, 사진 DM 주세요."</div><ul><li>상단 제목 사라지고 CTA 자막 · 48편 CTA 시안 재사용</li></ul></div>
+</div>
+
+<h3>준비물 · 사장님 확인</h3>
+<div class="grid2">
+ <div class="box"><b>준비물</b><ul><li>밀짚모자, 상담소 테이블 (44·48편과 같게)</li><li>숫자 카드 1·2·3 (A5 두꺼운 종이)</li><li>문의 사진 3장 — 새 DM에서 고르기. 없으면 농장 개체를 문의 사진처럼 폰으로 찍기</li><li>잎 떨군 하형종 1, 창가용 화분 1, 동형종 1 + 물뿌리개</li></ul></div>
+ <div class="box"><b>사장님께 꼭 확인 (사실 검수)</b><ul><li>1번 예시 식물: 지금 잎 떨군 개체 중 무엇을 쓸지</li><li>2번: 냉해 기준 온도를 자막에 넣을지 (넣으면 숫자 확인)</li><li>3번: 겨울 성장기 식물 예시와 물 주는 시점 문구</li><li>48편(11/24) 오베숨·꽃잎 내용과 겹치지 않게 했음</li></ul></div>
+</div>
+
+<h3>캡션 초안</h3>
+<div class="cap">겨울에 식물 죽이는 습관 3가지🥶
+사진만 보고 살려본 아프리카 식물 고민 상담소 겨울편 2
+
+1️⃣ 잎 떨어졌다고 물 주기 → 몸통 단단하면 자는 중이에요
+2️⃣ 밤에도 창가에 두기 → 해 지면 한 뼘 안쪽으로
+3️⃣ 겨울엔 다 물 끊기 → 겨울에 크는 애들은 반대예요
+
+우리 집 애는 몇 번인지 모르겠다면 사진과 함께 DM 주세요☺️
+
+#아프리카농장 #겨울식물 #식물키우기 #식집사 #아프리카식물</div>
+
+<!-- ===================== 51 ===================== -->
+<h2>51 · 식물 잘 죽이는 사람한테 선물해도 되는 식물 4가지</h2>
+<div class="sub">리스트형 · 목표 18~22초 · 고정샷 1개 + 식물별 클로즈업(4K 확대) · 4번 반전 강산이 · 끝 카드에 팝업</div>
+<div class="hook">식물 잘 죽이는 사람한테 선물해도 되는 식물 4가지
+<small>상단 2줄 흰 글씨 + 검정 테두리 · 0초부터 끝 카드 직전까지</small></div>
+<div class="sub">썸네일 문구 후보: <b>식물 다 죽이는 친구 선물 이걸로 하세요</b> / 크리스마스 선물로 식물 주고 싶다면 / 똥손도 못 죽이는 식물 4가지</div>
+
+<h3>왜 이 제목인가</h3>
+<ul>
+ <li>"초보자"(6.5배) · "집에 두면 물어보는"(4.0배)처럼 식물을 안 키우는 사람도 <b>선물 줄 사람을 떠올리며</b> 볼 수 있음 → 태그·공유가 잘 나올 문장</li>
+ <li>12월 선물 시즌 + 팝업(12.18–12.24)이라 끝 카드에서 자연스럽게 "직접 보러 오세요"로 이어짐</li>
+ <li>10/31편(알부카 콘코르디아나·모닐라리아·코노피튬)과 식물이 겹치지 않게 골랐음</li>
+</ul>
+
+<h3>벤치마크 레퍼런스 · 51</h3>
+<div class="sub">영상·스크립트는 <a href="index.html">레퍼런스 대시보드</a>에서. 50에서 옮겨 온 @yui__p__90(83.6배, 받침대 고정샷 + 손 교체)·@da_d_a___(16.7배, "물주기 놓쳐 시들해져도 BEST 4")도 51 레퍼런스예요.</div>
+<table>
+<tr><th>배수</th><th>조회</th><th>계정 · 날짜</th><th>첫 문장 (캡션)</th><th>51편에 가져올 것</th><th></th></tr>
+<tr><td><b>102배</b><br><span class="sub">n=12</span></td><td>19.5만</td><td>@sunnyside_studio_seoul<br>2026-06-11</td><td>초보 식집사 추천 식물 5가지 · 1️⃣ 콩란 물을 자주 주지 않아도 되는 다육식물…</td><td>번호 + 식물명 + <b>물 주는 법 한 줄</b> 구성. 51편 식물별 아래 작은 자막과 같은 구조</td><td><a href="https://www.instagram.com/reel/DZebarmx-KG/" target="_blank">열기</a></td></tr>
+<tr><td><b>45.5배</b><br><span class="sub">n=32</span></td><td>26.2만</td><td>@palpal_home<br>2026-08-14</td><td>강철 체력 식물 추천 5가지✨</td><td><b>메인 레퍼런스.</b> 캡션이 제목 한 줄뿐. 제목 말맛("강철 체력")만으로 터짐 → 51편 썸네일 짧게</td><td><a href="https://www.instagram.com/reel/DcA77EsTFQl/" target="_blank">열기</a></td></tr>
+<tr><td><b>32.6배</b><br><span class="sub">n=12</span></td><td>45.7만</td><td>@lover_o.l<br>2026-05-20</td><td>죽이기가 더 어려운 식물 추천 8종류 · 1. 필레아 페페 ★☆☆☆☆ …</td><td><b>난이도 별점</b> 자막 → 51편 식물마다 "죽이기 난이도 ★★★★★" 넣기. 4번 강산이는 "★ 0개 (간식만 주면 됨)"</td><td><a href="https://www.instagram.com/reel/DYlr8FGxpZR/" target="_blank">열기</a></td></tr>
+<tr><td><b>20.4배</b><br><span class="sub">n=28</span></td><td>71.5만</td><td>@happyhome.zip<br>2026-05-27</td><td>⭐️ 초보 식집사 pick ⭐️ ① 모히또 싱고니움 ② 하트 알로카시아 …</td><td>7개 빠른 나열. 개수가 많아도 됨 → 4개면 한 개당 4초 이하로 빠르게</td><td><a href="https://www.instagram.com/reel/DY3yVlthDHg/" target="_blank">열기</a></td></tr>
+<tr><td><b>13.5배</b><br><span class="sub">n=32</span></td><td>6.2만</td><td>@slowrabbit_plantshop<br>2026-04-16</td><td>웬만하면 안 죽는 식물 4가지 · 식물 키울 때마다 실패하셨다면 이건 한번 믿고 골라보세요</td><td>식물 가게 계정 + 4가지 = 51편과 제일 가까운 조건. 판매처가 해도 터진다는 근거</td><td><a href="https://www.instagram.com/reel/DXMcw5okztR/" target="_blank">열기</a></td></tr>
+<tr><td><b>12.4배</b><br><span class="sub">n=32</span></td><td>220만</td><td>@very_mj<br>2025-11-17</td><td>센스와 실용성을 겸비한 집들이 선물 5가지! (광고)</td><td>"선물 N가지" 프레임이 연말(11월)에 터진 사례. 51편 선물 각도 + 업로드 시점 근거</td><td><a href="https://www.instagram.com/reel/DRJz_A-k1H1/" target="_blank">열기</a></td></tr>
+</table>
+<div class="box" style="margin-top:12px"><b>레퍼런스에서 뽑은 51편 수정 제안</b><ul>
+<li>식물마다 <b>죽이기 난이도 ★</b> 자막 추가, 강산이는 별 0개 + "판매 불가"</li>
+<li>썸네일은 짧고 말맛 있게: <b>강철 체력 선물 식물 4가지</b> / 식물 킬러 친구 선물 4가지</li>
+<li>참고: 레퍼런스는 전부 관엽·다육 같은 흔한 식물이에요. 아프리카 식물로 바꾸면 "처음 보는 식물"이라는 희소성은 생기지만, 시청자가 자기 얘기로 받아들이는 정도는 약해질 수 있어요. 6/19편("흔하지 않은 초보자식물", 6.5배)이 이 조합으로 터졌으니 시도해 볼 만해요</li>
+</ul></div>
+<h3>장면 구성</h3>
+<div class="scene">
+ <div class="num">오프닝<b>0–2초</b></div>
+ <div><div class="lab">화면</div><ul><li>테이블 위 선물상자 4개 일렬, 리본 묶음</li><li>4번 상자만 유난히 큼 (강산이 들어갈 크기 — 상자 뒤에 숨어 있어도 됨)</li></ul></div>
+ <div><div class="lab">대사</div><div class="line me">직원: "식물 맨날 죽이는 친구 선물, 이거 주세요."</div></div>
+</div>
+<div class="scene">
+ <div class="num">1번<b>2–6초</b></div>
+ <div><div class="lab">구갑룡 (예시)</div><ul><li>상자 열면 거북이 등 같은 구근 → 클로즈업</li></ul></div>
+ <div><div class="lab">자막</div><div class="line">1. 구갑룡 — 생긴 게 이미 선물</div><ul><li>아래 작게: 흙 다 마르면 그때만 물 (사장님 확인)</li></ul></div>
+</div>
+<div class="scene">
+ <div class="num">2번<b>6–10초</b></div>
+ <div><div class="lab">알부카 스피랄리스 (예시)</div><ul><li>꼬불꼬불 잎을 손가락으로 살짝 당겼다 놓기</li></ul></div>
+ <div><div class="lab">자막</div><div class="line">2. 알부카 스피랄리스 — 잎이 알아서 파마함</div></div>
+</div>
+<div class="scene">
+ <div class="num">3번<b>10–14초</b></div>
+ <div><div class="lab">오니소갈룸 토르투오섬 (예시)</div><ul><li>꼬인 잎 360° 돌려 보여주기</li></ul></div>
+ <div><div class="lab">자막</div><div class="line">3. 토르투오섬 — 물 깜빡해도 삐지지 않음</div></div>
+</div>
+<div class="scene">
+ <div class="num">4번 · 반전<b>14–18초</b></div>
+ <div><div class="lab">강산이</div><ul><li>제일 큰 상자 열면 강산이 머리가 쏙 (또는 상자 뒤에서 걸어 나옴)</li><li>BGM 뚝 → 직원 정적</li></ul></div>
+ <div><div class="lab">자막</div><div class="line">4. 강산이 — 물 안 줘도 됨. 간식은 줘야 됨</div><ul><li>바로 아래: <b>판매 불가</b> 도장 효과</li></ul></div>
+</div>
+<div class="scene two">
+ <div class="num">끝 카드<b>18–21초</b></div>
+ <div><div class="line">1~3번은 광교에서 직접 고르세요 · 4번은 팝업 스탭으로 출근</div><ul><li>큰 글씨: 12.18(금) – 12.24(목) · 광교 갤러리아 · 아프리카농장 팝업</li><li>45편 "팝업 스탭(🐶)"과 이어짐</li></ul></div>
+</div>
+
+<h3>준비물 · 사장님 확인</h3>
+<div class="grid2">
+ <div class="box"><b>준비물</b><ul><li>선물상자 4개(1개는 크게) + 리본</li><li>식물 3종 — <b>팝업에 실제로 가져가는 식물로 교체</b> (위 3개는 예시)</li><li>강산이 간식, 앞치마(X자 끈)</li><li>삼각대 정면 고정 · 클로즈업은 4K 확대로</li></ul></div>
+ <div class="box"><b>사장님께 꼭 확인</b><ul><li>세 식물이 진짜 "잘 안 죽는" 편인지, 팝업 재고에 있는지</li><li>물 주기 한 줄 문구 (식물별로 넣을지, 공통 한 줄만 넣을지)</li><li>강산이 상자 연출이 가능한지 (안 되면 상자 옆에서 걸어 나오기)</li></ul></div>
+</div>
+
+<h3>캡션 초안</h3>
+<div class="cap">식물 맨날 죽이는 친구한테 선물해도 되는 식물 4가지🎁
+
+1️⃣ 구갑룡 — 생긴 게 이미 선물
+2️⃣ 알부카 스피랄리스 — 잎이 알아서 파마함
+3️⃣ 토르투오섬 — 물 깜빡해도 괜찮아요
+4️⃣ 강산이 — 판매 불가🐶 (팝업 스탭으로 출근합니다)
+
+📍 갤러리아 광교
+🗓️ 12.18(금) ~ 12.24(목)
+
+식물 다 죽이는 친구 태그하기👇
+
+#아프리카농장 #식물선물 #크리스마스선물 #광교갤러리아 #식집사</div>
+
+<h2>확인 필요</h2>
+<ul>
+ <li>업로드 순서: 46(오디션, 아직 촬영 전)·49(POV 손님응대, 편집본 있음)와 50·51의 순서. 51은 선물 각도라 팝업 1~2주 전(12/4~12/11)이 좋음</li>
+ <li>지수는 계정 평소 대비 숫자이고, 리스트형이라서 잘 됐다는 인과 근거는 아님</li>
+ <li>식물 관리 문구는 전부 사장님 검수 전 초안</li>
+</ul>
+
+</div></body></html>
